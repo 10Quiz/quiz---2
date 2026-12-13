@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RC782 — بەندێ دووی</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f0f4f1;
+      color: #1f2937;
+      line-height: 1.75;
+    }
+    .hero-header {
+      background: linear-gradient(145deg, #0b4a26, #146c38, #093b1e);
+      color: #ffffff;
+      padding: 34px 20px;
+      text-align: center;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 20px rgba(9, 59, 30, 0.22);
+    }
+    .badge-rc {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #0b3b1e;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+      margin-bottom: 14px;
+    }
+    .hero-header h1 {
+      margin: 6px 0 6px;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+    .student-name {
+      display: inline-block;
+      margin: 4px 0 8px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .hero-header p {
+      margin: 4px auto 0;
+      max-width: 720px;
+      opacity: 0.94;
+      font-size: 0.98rem;
+    }
+    .container {
+      max-width: 850px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+    .question-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border-right: 5px solid #146c38;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .options label:hover {
+      background: #ecfdf5;
+      border-color: #16a34a;
+    }
+    .options input[type="radio"] {
+      accent-color: #146c38;
+      transform: scale(1.15);
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-submit {
+      background: #146c38;
+      color: #fff;
+    }
+    .btn-submit:hover {
+      background: #0e5229;
+    }
+    .btn-reset {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+    .btn-reset:hover {
+      background: #d1d5db;
+    }
+    #result {
+      display: none;
+      margin-top: 24px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #146c38;
+    }
+    .correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      font-weight: 600;
+    }
+    .wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="badge-rc">✦ RC782 ✦</div>
+    <h1>بەندێ دووی — کیمیا پۆلا دەهی زانستی یا نوی</h1>
+    <div class="student-name" id="studentNameDisplay">ناڤێ قوتابی: ل ڤێرە بنڤیسە</div>
+    <p>پێداچوونا بەندێ دووی — هەلبژارتن (بێ پێناسە)</p>
+  </header>
+
+  <div class="container">
+    <form id="quizForm">
+
+      <!-- 1 -->
+      <div class="question-card" data-q="q1">
+        <div class="q-title">١- ئێک ژ ئەنجامێن گرنگ ئەوێن (رەزەرفۆردی) ل سەر توێژالا تەنکا زێڕی تاقی کری دیاردکەت کو:</div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> A- گەردیلا بارستە یا هەی</label>
+          <label><input type="radio" name="q1" value="b"> B- ئەلیکترۆنا بارگە یا هەی</label>
+          <label><input type="radio" name="q1" value="c"> C- نیوترۆن د هاوبارگن</label>
+          <label><input type="radio" name="q1" value="d"> D- بەشەکێ مەزن ژ گەردیلێ ڤالایە</label>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="question-card" data-q="q2">
+        <div class="q-title">٢- کیژ ژ تەنۆکێن ژێر گەردیلەیی بارگە یا وێ یەکسانی (+1) یە؟</div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> A- ئەلیکترۆن</label>
+          <label><input type="radio" name="q2" value="b"> B- نیوترۆن</label>
+          <label><input type="radio" name="q2" value="c"> C- پرۆتۆن</label>
+          <label><input type="radio" name="q2" value="d"> D- پۆزترۆن</label>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="question-card" data-q="q3">
+        <div class="q-title">٣- ئێک ژ ڤان تەنۆکان کێمترین بارستە هەیە:</div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> A- ئەلیکترۆن</label>
+          <label><input type="radio" name="q3" value="b"> B- نیوترۆن</label>
+          <label><input type="radio" name="q3" value="c"> C- پرۆتۆن</label>
+          <label><input type="radio" name="q3" value="d"> D- هەمیان هەر ئێک بارستە هەیە</label>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="question-card" data-q="q4">
+        <div class="q-title">٤- تیشکا کاثۆدی پێک دهێت ژ:</div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> A- تەنۆکا ئەلفا</label>
+          <label><input type="radio" name="q4" value="b"> B- نیوترۆنان</label>
+          <label><input type="radio" name="q4" value="c"> C- ئەلیکترۆنان</label>
+          <label><input type="radio" name="q4" value="d"> D- پرۆتۆنان</label>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="question-card" data-q="q5">
+        <div class="q-title">٥- کیژ ژ ڤان گەردیلا زۆرترین هژمارا نیوترۆنا تێدایە؟</div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> A- ¹⁴⁸₆₃Eu</label>
+          <label><input type="radio" name="q5" value="b"> B- ¹⁵⁷₆₆Dy</label>
+          <label><input type="radio" name="q5" value="c"> C- ¹⁴⁹₆₀Nd</label>
+          <label><input type="radio" name="q5" value="d"> D- ¹⁶²₆₇Ho</label>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="question-card" data-q="q6">
+        <div class="q-title">٦- هژمارا گەردیلەی بۆ توخمەکێ دیار کری پەکساندن ب ژمارا:</div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="a"> A- پرۆتۆنان</label>
+          <label><input type="radio" name="q6" value="b"> B- نیوترۆنان</label>
+          <label><input type="radio" name="q6" value="c"> C- بارستە یا گەردیلەی</label>
+          <label><input type="radio" name="q6" value="d"> D- پرۆتۆن و نیوترۆنان</label>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="question-card" data-q="q7">
+        <div class="q-title">٧- کیژ ژ ئەڤان زانایان پشکداری نەکریە د دیارکرنا پێکهاتا گەردیلەی دا؟</div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a"> A- دالتۆن</label>
+          <label><input type="radio" name="q7" value="b"> B- تۆمسۆن</label>
+          <label><input type="radio" name="q7" value="c"> C- میلیکان</label>
+          <label><input type="radio" name="q7" value="d"> D- رەزەرفۆرد</label>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="question-card" data-q="q8">
+        <div class="q-title">٨- کیژ ژ ئەڤان هەردوو گەردیلەیان، هژمارا نیوترۆنان پتر هەنە: پۆتاسیۆم-40 یان ئارگۆن-40؟</div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="a"> A- پۆتاسیۆم-40</label>
+          <label><input type="radio" name="q8" value="b"> B- نەشێین هژمارا نیوترۆنا دیار بکەین</label>
+          <label><input type="radio" name="q8" value="c"> C- هەر ئێک و هژمارا نیوترۆنان هەنە</label>
+          <label><input type="radio" name="q8" value="d"> D- ئارگۆن-40</label>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="question-card" data-q="q9">
+        <div class="q-title">٩- کێش ژ ڤان یاسایان ب رێکا بیردۆزا گەردیلەیی یا دالتۆنی دهێنە روونکرن؟</div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="a"> a- یاسا پاراستنا بارستەی</label>
+          <label><input type="radio" name="q9" value="b"> b- یاسا رێژەیێن جێگیر</label>
+          <label><input type="radio" name="q9" value="c"> c- یاسا رێژەیێن چەندجار</label>
+          <label><input type="radio" name="q9" value="d"> d- هەردوو (a) و (b)</label>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="question-card" data-q="q10">
+        <div class="q-title">١٠- د تاقیکرنا لێدانا توێژالا تەنک یا زێڕی ب تیشکا ئەلفا دا، پتریا تیشکا ئەلفا چ لێ دهێت؟</div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="a"> أ- د ناڤ توێژالا تەنک یا زێڕی دا بێ لادان تێدا دبوورن</label>
+          <label><input type="radio" name="q10" value="b"> ب- هەمی ب پاشڤە دزڤڕن</label>
+          <label><input type="radio" name="q10" value="c"> ج- هەمی د ناڤ توێژالێ دا دمینن</label>
+          <label><input type="radio" name="q10" value="d"> د- دبنە نیوترۆن</label>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="question-card" data-q="q11">
+        <div class="q-title">١١- ل سالا (1911)ێ، زانا (رەزەرفۆرد) و هاریکارێن وی (هانس گایگەر و مارسدن) چ پێشکێش کر؟</div>
+        <div class="options">
+          <label><input type="radio" name="q11" value="a"> أ- روونکرنێن زێدەتر ل سەر پێکهاتنا گەردیلەی</label>
+          <label><input type="radio" name="q11" value="b"> ب- یاسا رێژەیێن چەندجار</label>
+          <label><input type="radio" name="q11" value="c"> ج- تیشکا کاثۆدی</label>
+          <label><input type="radio" name="q11" value="d"> د- تەرازوویا بارستێ</label>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="question-card" data-q="q12">
+        <div class="q-title">١٢- بارستا تیشکا ئەلفا ب بەراورد دگەل ناڤکا گەردیلەیا هایدرۆجینێ چەوایە؟</div>
+        <div class="options">
+          <label><input type="radio" name="q12" value="a"> أ- نێزیکی چوار جاران بارستا ناڤکا گەردیلەیا هایدرۆجینێ یە</label>
+          <label><input type="radio" name="q12" value="b"> ب- نیڤا بارستا هایدرۆجینێ یە</label>
+          <label><input type="radio" name="q12" value="c"> ج- هەمان بارستا هایدرۆجینێ یە</label>
+          <label><input type="radio" name="q12" value="d"> د- بێ بارستەیە</label>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="question-card" data-q="q13">
+        <div class="q-title">١٣- کیمیاگەرێ ئینگلیزی (جۆن دالتۆن) د ناڤبەرا کیژ سالان دا روونکرن بۆ سێ یاسایێن زانستی پێشنیار کر؟</div>
+        <div class="options">
+          <label><input type="radio" name="q13" value="a"> أ- سالێن 1803 بۆ 1808</label>
+          <label><input type="radio" name="q13" value="b"> ب- سالا 1790</label>
+          <label><input type="radio" name="q13" value="c"> ج- سالا 1911</label>
+          <label><input type="radio" name="q13" value="d"> د- سالا 1890</label>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="question-card" data-q="q14">
+        <div class="q-title">١٤- ئەو سێ یاسایێن زانستی یێن جۆن دالتۆنی روونکرن بۆ پێشنیار کری کێشن؟</div>
+        <div class="options">
+          <label><input type="radio" name="q14" value="a"> أ- یاسا پاراستنا بارستەی، یاسا رێژەیێن جێگیر و یاسا رێژەیێن چەندجار</label>
+          <label><input type="radio" name="q14" value="b"> ب- یاسا نیوتنی، یاسا ئۆمی و یاسا بۆیلی</label>
+          <label><input type="radio" name="q14" value="c"> ج- یاسا پاراستنا وزەی و یاسا چارلی</label>
+          <label><input type="radio" name="q14" value="d"> د- بتنێ یاسا رێژەیێن جێگیر</label>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="question-card" data-q="q15">
+        <div class="q-title">١٥- ل سالا (1790)ێ، ڤەکۆلینێن نوی ل سەر ماددەی هاتنە دەستپێکرن ب هاریکارییا بەرەشێکارییا:</div>
+        <div class="options">
+          <label><input type="radio" name="q15" value="a"> أ- کارلێکا کیمیایی</label>
+          <label><input type="radio" name="q15" value="b"> ب- گەرمییا زۆر</label>
+          <label><input type="radio" name="q15" value="c"> ج- کێشانا کارەبێ</label>
+          <label><input type="radio" name="q15" value="d"> د- سارکرنا ئاڤێ</label>
+        </div>
+      </div>
+
+      <!-- 16 -->
+      <div class="question-card" data-q="q16">
+        <div class="q-title">١٦- گەردیلە ژ چ پێکهاتەیێن سەرەکی پێک دهێت؟</div>
+        <div class="options">
+          <label><input type="radio" name="q16" value="a"> أ- ناڤک و ئەلیکترۆن (e⁻)</label>
+          <label><input type="radio" name="q16" value="b"> ب- پرۆتۆن و ئەلیکترۆن بتنێ</label>
+          <label><input type="radio" name="q16" value="c"> ج- ناڤک و گەرد</label>
+          <label><input type="radio" name="q16" value="d"> د- ئەلیکترۆن و ئایۆن</label>
+        </div>
+      </div>
+
+      <!-- 17 -->
+      <div class="question-card" data-q="q17">
+        <div class="q-title">١٧- ناڤکێ گەردیلەیی ژ چ دوو تەنۆکەیان پێک دهێت؟</div>
+        <div class="options">
+          <label><input type="radio" name="q17" value="a"> أ- پرۆتۆن (P⁺) و ئەلیکترۆن (e⁻)</label>
+          <label><input type="radio" name="q17" value="b"> ب- پرۆتۆن (P⁺) و نیوترۆن (N⁰)</label>
+          <label><input type="radio" name="q17" value="c"> ج- نیوترۆن (N⁰) و ئەلیکترۆن (e⁻)</label>
+          <label><input type="radio" name="q17" value="d"> د- چ ژ وان د ناڤ ناڤکی دا نینن</label>
+        </div>
+      </div>
+
+      <!-- 18 -->
+      <div class="question-card" data-q="q18">
+        <div class="q-title">١٨- کیژ زانا دۆزت کو ئەلیکترۆن د هەمی گەردیلەیەکێ دا هەیە؟</div>
+        <div class="options">
+          <label><input type="radio" name="q18" value="a"> أ- تۆمسۆن</label>
+          <label><input type="radio" name="q18" value="b"> ب- میلیکان</label>
+          <label><input type="radio" name="q18" value="c"> ج- رەزەرفۆرد</label>
+          <label><input type="radio" name="q18" value="d"> د- چادویک</label>
+        </div>
+      </div>
+
+      <!-- 19 -->
+      <div class="question-card" data-q="q19">
+        <div class="q-title">١٩- د ناڤ تیشکا کاثۆدی دا، بارگا (ئانۆد) چەوایە و ژ بەر چ؟</div>
+        <div class="options">
+          <label><input type="radio" name="q19" value="a"> أ- بارگا مووجەبە، چونکی جەمسەرێ مووجەب یێ سەرچاوەیێ ڤۆڵتییێ یە</label>
+          <label><input type="radio" name="q19" value="b"> ب- بارگا سالبە، چونکی جەمسەرێ سالب یێ سەرچاوەیێ ڤۆڵتییێ یە</label>
+          <label><input type="radio" name="q19" value="c"> ج- بێ بارگە یە، چونکی د ناڤ تیشکێ دا یە</label>
+          <label><input type="radio" name="q19" value="d"> د- بارگا وێ گوهۆڕی یە</label>
+        </div>
+      </div>
+
+      <!-- 20 -->
+      <div class="question-card" data-q="q20">
+        <div class="q-title">٢٠- د ناڤ تیشکا کاثۆدی دا، بارگا (کاثۆد) چەوایە و ژ بەر چ؟</div>
+        <div class="options">
+          <label><input type="radio" name="q20" value="a"> أ- بارگا مووجەبە، چونکی جەمسەرێ مووجەب یێ سەرچاوەیێ ڤۆڵتییێ یە</label>
+          <label><input type="radio" name="q20" value="b"> ب- بارگا سالبە، چونکی جەمسەرێ سالب یێ سەرچاوەیێ ڤۆڵتییێ یە</label>
+          <label><input type="radio" name="q20" value="c"> ج- بارگا وێ ژ ئانۆدێ پترە</label>
+          <label><input type="radio" name="q20" value="d"> د- بێ بارگە یە</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-submit" onclick="gradeQuiz()">پشکنینا بەرسڤان</button>
+        <button type="reset" class="btn-reset" onclick="resetQuiz()">دووبارەکرن</button>
+      </div>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const studentName = "ل ڤێرە بنڤیسە"; // ناڤێ خۆ د ناڤ تڕناکێن "" دا بنڤیسە
+    document.getElementById("studentNameDisplay").textContent = "ناڤێ قوتابی: " + studentName;
+
+    const answers = {
+      q1: "d",
+      q2: "c",
+      q3: "a",
+      q4: "c",
+      q5: "d",
+      q6: "a",
+      q7: "a",
+      q8: "d",
+      q9: "d",
+      q10: "a",
+      q11: "a",
+      q12: "a",
+      q13: "a",
+      q14: "a",
+      q15: "a",
+      q16: "a",
+      q17: "b",
+      q18: "a",
+      q19: "a",
+      q20: "b"
+    };
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = Object.keys(answers).length;
+
+      for (const [qName, correctVal] of Object.entries(answers)) {
+        const card = document.querySelector(`[data-q="${qName}"]`);
+        const labels = card.querySelectorAll("label");
+        const selected = card.querySelector(`input[name="${qName}"]:checked`);
+
+        labels.forEach(lbl => lbl.classList.remove("correct", "wrong"));
+
+        labels.forEach(lbl => {
+          const input = lbl.querySelector("input");
+          if (input.value === correctVal) {
+            lbl.classList.add("correct");
+          }
+          if (selected && input.value === selected.value && selected.value !== correctVal) {
+            lbl.classList.add("wrong");
+          }
+        });
+
+        if (selected && selected.value === correctVal) {
+          score++;
+        }
+      }
+
+      const resultBox = document.getElementById("result");
+      const percent = Math.round((score / total) * 100);
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h2>ئەنجامێ تاقیکرنێ</h2>
+        <p>قوتابی: <strong>${studentName}</strong></p>
+        <p>پشکا تە: <strong>${score} ژ ${total}</strong> (${percent}%)</p>
+      `;
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("label").forEach(lbl => lbl.classList.remove("correct", "wrong"));
+      const resultBox = document.getElementById("result");
+      resultBox.style.display = "none";
+      resultBox.innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
