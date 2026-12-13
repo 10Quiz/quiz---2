@@ -18,7 +18,7 @@
     .hero-header {
       background: linear-gradient(145deg, #0b4a26, #146c38, #093b1e);
       color: #ffffff;
-      padding: 34px 20px;
+      padding: 36px 20px;
       text-align: center;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
@@ -39,20 +39,9 @@
       margin-bottom: 14px;
     }
     .hero-header h1 {
-      margin: 6px 0 6px;
+      margin: 6px 0 8px;
       font-size: 1.75rem;
       font-weight: 800;
-    }
-    .student-name {
-      display: inline-block;
-      margin: 4px 0 8px;
-      padding: 4px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: #fef08a;
-      font-weight: 700;
-      font-size: 1.02rem;
     }
     .hero-header p {
       margin: 4px auto 0;
@@ -152,7 +141,6 @@
   <header class="hero-header">
     <div class="badge-rc">✦ RC782 ✦</div>
     <h1>بەندێ دووی — کیمیا پۆلا دەهی زانستی یا نوی</h1>
-    <div class="student-name" id="studentNameDisplay">ناڤێ قوتابی: ل ڤێرە بنڤیسە</div>
     <p>پێداچوونا بەندێ دووی — هەلبژارتن (بێ پێناسە)</p>
   </header>
 
@@ -389,9 +377,6 @@
   </div>
 
   <script>
-    const studentName = "ل ڤێرە بنڤیسە"; // ناڤێ خۆ د ناڤ تڕناکێن "" دا بنڤیسە
-    document.getElementById("studentNameDisplay").textContent = "ناڤێ قوتابی: " + studentName;
-
     const answers = {
       q1: "d",
       q2: "c",
@@ -446,7 +431,6 @@
       resultBox.style.display = "block";
       resultBox.innerHTML = `
         <h2>ئەنجامێ تاقیکرنێ</h2>
-        <p>قوتابی: <strong>${studentName}</strong></p>
         <p>پشکا تە: <strong>${score} ژ ${total}</strong> (${percent}%)</p>
       `;
       resultBox.scrollIntoView({ behavior: "smooth" });
@@ -461,4 +445,4 @@
   </script>
 
 </body>
-</html>
+  </html>
